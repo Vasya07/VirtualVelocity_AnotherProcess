@@ -54,7 +54,7 @@ int main()
     WaitForSingleObject(evtResp, INFINITE);
 
     if (shared->childBufAddr == 0 || shared->respLen == 0) {
-        std::cout << "Child did not provide a response buffer Automatic love failed" << std::endl;
+        std::cout << "Child did not provide a response buffer (Automatic love failed)" << std::endl;
     }
     else {
         char* respBuf = static_cast<char*>(HeapAlloc(GetProcessHeap(), 0, shared->respLen));
@@ -62,7 +62,7 @@ int main()
         if (ReadProcessMemory(pi.hProcess,
             reinterpret_cast<LPCVOID>(shared->childBufAddr),
             respBuf, shared->respLen, &bytesRead)) {
-            std::cout << "Response from child (" << bytesRead << " bytes): " << respBuf << std::endl;
+            std::cout << std::endl << "Response from child (" << bytesRead << " bytes): " << respBuf << std::endl;
         }
         else {
             std::cout << "Read process memory failed" << std::endl;

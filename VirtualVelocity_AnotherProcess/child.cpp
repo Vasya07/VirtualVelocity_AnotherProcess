@@ -45,9 +45,9 @@ int main(int argc, char** argv)
         std::cout << "Read process memory failed" << std::endl;
         return GetLastError();
     }
-    std::cout << "Child received: " << local.msg << std::endl << "Automatic love success";
+    std::cout << "Child received: " << local.msg << " (Automatic love success)";
 
-    const char* reply = "Hi from child! Will we have an automatic love with you?";
+    const char* reply = "Hi from child! Maybe you are wise, but you never learn it?";
     DWORD replyLen = static_cast<DWORD>(std::strlen(reply)) + 1;
     char* myBuf = static_cast<char*>(VirtualAlloc(NULL, replyLen, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE));
     if (!myBuf) {
