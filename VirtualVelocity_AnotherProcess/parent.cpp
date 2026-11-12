@@ -71,6 +71,7 @@ int main()
     }
 
     WaitForSingleObject(pi.hProcess, INFINITE);
+    if (shared->childBufAddr != 0) VirtualFreeEx(pi.hProcess, reinterpret_cast<LPVOID>(shared->childBufAddr), 0, MEM_RELEASE);
     CloseHandle(pi.hThread);
     CloseHandle(pi.hProcess);
     CloseHandle(evtReq);

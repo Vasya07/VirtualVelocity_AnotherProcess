@@ -69,8 +69,6 @@ int main(int argc, char** argv)
     }
 
     SetEvent(evtResp);
-    Sleep(200);
-    VirtualFree(myBuf, 0, MEM_RELEASE);
     CloseHandle(hParent);
     CloseHandle(evtReq);
     CloseHandle(evtResp);
